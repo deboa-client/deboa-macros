@@ -74,16 +74,14 @@ fn expanded_get(args: GetArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -98,13 +96,12 @@ fn expanded_get(args: GetArgs) -> TokenStream {
         }
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
 
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::get(#url)?
@@ -113,9 +110,7 @@ fn expanded_get(args: GetArgs) -> TokenStream {
         )
         .await?
         #body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -231,16 +226,14 @@ fn expanded_query(args: QueryArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -253,8 +246,7 @@ fn expanded_query(args: QueryArgs) -> TokenStream {
         (Some(req_body_ty), Some(data)) => quote! { .body_as(#req_body_ty, #data)? },
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'data'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
@@ -265,14 +257,13 @@ fn expanded_query(args: QueryArgs) -> TokenStream {
         }
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::query(#url)?
@@ -282,9 +273,7 @@ fn expanded_query(args: QueryArgs) -> TokenStream {
         )
         .await?
         #res_body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -404,7 +393,6 @@ fn expanded_post(args: PostArgs) -> TokenStream {
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
                 .to_compile_error()
-                .into();
         }
     };
     let client = match args.client {
@@ -412,7 +400,6 @@ fn expanded_post(args: PostArgs) -> TokenStream {
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
                 .to_compile_error()
-                .into();
         }
     };
 
@@ -426,7 +413,6 @@ fn expanded_post(args: PostArgs) -> TokenStream {
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'data'")
                 .to_compile_error()
-                .into();
         }
         _ => TokenStream::new(),
     };
@@ -438,13 +424,12 @@ fn expanded_post(args: PostArgs) -> TokenStream {
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
                 .to_compile_error()
-                .into();
         }
         _ => TokenStream::new(),
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::post(#url)?
@@ -454,9 +439,7 @@ fn expanded_post(args: PostArgs) -> TokenStream {
         )
         .await?
         #res_body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -520,16 +503,14 @@ fn expanded_put(args: PutArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -542,8 +523,7 @@ fn expanded_put(args: PutArgs) -> TokenStream {
         (Some(req_body_ty), Some(data)) => quote! { .body_as(#req_body_ty, #data)? },
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'data'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
@@ -554,14 +534,13 @@ fn expanded_put(args: PutArgs) -> TokenStream {
         }
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::put(#url)?
@@ -571,9 +550,7 @@ fn expanded_put(args: PutArgs) -> TokenStream {
         )
         .await?
         #res_body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -637,16 +614,14 @@ fn expanded_patch(args: PatchArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -659,8 +634,7 @@ fn expanded_patch(args: PatchArgs) -> TokenStream {
         (Some(req_body_ty), Some(data)) => quote! { .body_as(#req_body_ty, #data)? },
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'data'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
@@ -671,14 +645,13 @@ fn expanded_patch(args: PatchArgs) -> TokenStream {
         }
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::patch(#url)?
@@ -688,9 +661,7 @@ fn expanded_patch(args: PatchArgs) -> TokenStream {
         )
         .await?
         #res_body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -738,16 +709,14 @@ fn expanded_delete(args: DeleteArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -757,7 +726,7 @@ fn expanded_delete(args: DeleteArgs) -> TokenStream {
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::delete(#url)?
@@ -765,9 +734,7 @@ fn expanded_delete(args: DeleteArgs) -> TokenStream {
                 .build()?,
         )
         .await?
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -831,16 +798,14 @@ fn expanded_fetch(args: GetArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -855,14 +820,13 @@ fn expanded_fetch(args: GetArgs) -> TokenStream {
         }
         (Some(_), None) => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'res_ty'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
         _ => TokenStream::new(),
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::get(#url)?
@@ -871,9 +835,7 @@ fn expanded_fetch(args: GetArgs) -> TokenStream {
         )
         .await?
         #body
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -927,24 +889,21 @@ fn expanded_submit(args: SubmitArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let method = match args.method {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'method'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -959,7 +918,7 @@ fn expanded_submit(args: SubmitArgs) -> TokenStream {
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::at(#url, #method)?
@@ -968,9 +927,7 @@ fn expanded_submit(args: SubmitArgs) -> TokenStream {
                 .build()?,
         )
         .await?
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[proc_macro]
@@ -1015,16 +972,14 @@ fn expanded_stream(args: GetArgs) -> TokenStream {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'url'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
     let client = match args.client {
         Some(e) => e,
         None => {
             return syn::Error::new(Span::call_site(), "Missing required field: 'client'")
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     };
 
@@ -1034,7 +989,7 @@ fn expanded_stream(args: GetArgs) -> TokenStream {
     };
 
     // Generate the final token stream
-    let expanded = quote! {
+    quote! {
         deboa::HttpClient::execute(
             #client,
             deboa::request::DeboaRequest::get(#url)?
@@ -1043,9 +998,7 @@ fn expanded_stream(args: GetArgs) -> TokenStream {
         )
         .await?
         .stream()
-    };
-
-    TokenStream::from(expanded)
+    }
 }
 
 #[cfg(test)]
