@@ -30,7 +30,7 @@ xml = ["deboa-extras/xml"]
 msgpack = ["deboa-extras/msgpack"]
 
 [dependencies]
-deboa = { version = "0.1.5" }
+deboa = { version = "0.1.7" }
 deboa-extras = { version = "0.1.1", optional = true }
 http = { version = "1.6.0" }
 proc-macro2 = "1"
@@ -38,6 +38,6 @@ quote = "1"
 syn = "3"
 
 [dev-dependencies]
-deboa-tokio = { version = "0.1.4" }
+deboa-tokio = { version = "0.1.5" }
 tokio = { version = "1.54.1" }
 trybuild = "1.0.120"
