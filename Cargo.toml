@@ -39,5 +39,5 @@ syn = "3"
 
 [dev-dependencies]
 deboa-tokio = { version = "0.1.5" }
-tokio = { version = "1.54.1" }
+tokio = { version = "1.54.1", features = ["rt-multi-thread"] }
 trybuild = "1.0.120"
